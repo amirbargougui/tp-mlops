@@ -13,13 +13,17 @@ stages:
       size: 156
     - path: src/train.py
       hash: md5
-      md5: 17f7f60e5cf7eb3d1b1f75a45b8f0f68
-      size: 1174
+      md5: 44f7704c2ccbc243fcbb2f98e60641df
+      size: 1531
     outs:
     - path: models/model.pkl
       hash: md5
-      md5: f550251a686635552c7c97195eca8980
-      size: 90505
+      md5: 64af87b1673b0ba93274fa306abb25cf
+      size: 1152
+    - path: reports/metrics.json
+      hash: md5
+      md5: ce3618d86a47cfba7d4c112ac4a2d677
+      size: 23
   validate:
     cmd: python src/validate_data.py
     deps:
