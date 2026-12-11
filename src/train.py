@@ -1,6 +1,6 @@
-
 import os
 import json
+import yaml
 import pandas as pd
 import mlflow
 import mlflow.sklearn
@@ -8,54 +8,77 @@ import joblib
 
 from sklearn.model_selection import train_test_split
 from sklearn.linear_model import LogisticRegression
-from sklearn.metrics import accuracy_score
+from sklearn.metrics import (
+    accuracy_score,
+    precision_score,
+    recall_score,
+    f1_score
+)
 
 
 def main():
-    # Load dataset
-    data = pd.read_csv("data/students.csv")
+    with open("params.yaml") as f:
+        params = yaml.safe_load(f)
 
-    # Features and target
+    data = pd.read_csv(params["data"]["path"])
+
     X = data[["hours_studied", "sleep_hours"]]
-    y = data["passed"]
+    y = data[params["data"]["target"]]
 
-    # Split dataset
     X_train, X_test, y_train, y_test = train_test_split(
-        X, y, test_size=0.3, random_state=42
+        X,
+        y,
+        test_size=params["data"]["test_size"],
+        random_state=params["data"]["random_state"],
+        stratify=y
     )
 
-    # Train model
-    model = LogisticRegression(max_iter=1000)
+    model = LogisticRegression(
+        max_iter=params["model"]["max_iter"]
+    )
 
     with mlflow.start_run():
         model.fit(X_train, y_train)
 
         predictions = model.predict(X_test)
-        accuracy = accuracy_score(y_test, predictions)
 
-        # MLflow tracking
-        mlflow.log_param("model", "LogisticRegression")
-        mlflow.log_param("test_size", 0.3)
-        mlflow.log_metric("accuracy", accuracy)
+        metrics = {
+            "accuracy": accuracy_score(y_test, predictions),
+            "precision": precision_score(y_test, predictions, zero_division=0),
+            "recall": recall_score(y_test, predictions, zero_division=0),
+            "f1_score": f1_score(y_test, predictions, zero_division=0)
+        }
+
+        mlflow.log_param("model", params["model"]["type"])
+        mlflow.log_params(params["data"])
+        mlflow.log_metrics(metrics)
 
         mlflow.sklearn.log_model(
             model,
             name="logistic_regression_model"
         )
 
-    # Save model
     os.makedirs("models", exist_ok=True)
+    os.makedirs("reports", exist_ok=True)
+
     joblib.dump(model, "models/model.pkl")
 
-    # Save DVC metrics
-    os.makedirs("reports", exist_ok=True)
     with open("reports/metrics.json", "w") as f:
-        json.dump({"accuracy": accuracy}, f, indent=4)
+        json.dump(metrics, f, indent=4)
 
-    print("Model: Logistic Regression")
-    print(f"Accuracy: {accuracy:.4f}")
-    print("Model saved successfully!")
-    print("Metrics saved successfully!")
+    print("Model metrics:")
+    for name, value in metrics.items():
+        print(f"{name}: {value:.4f}")
+
+    gate = params["quality_gate"]
+
+    if (
+        metrics["accuracy"] < gate["min_accuracy"]
+        or metrics["recall"] < gate["min_recall"]
+    ):
+        raise ValueError("QUALITY GATE FAILED")
+
+    print("QUALITY GATE PASSED")
 
 
 if __name__ == "__main__":

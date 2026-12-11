@@ -1,10 +1,25 @@
-
 stages:
+  generate:
+    cmd: python src/generate_data.py
+    deps:
+      - src/generate_data.py
+      - params.yaml
+    params:
+      - data.n_samples
+      - data.random_state
+      - data.path
+    outs:
+      - data/students.csv
+
   validate:
     cmd: python src/validate_data.py
     deps:
       - data/students.csv
       - src/validate_data.py
+      - params.yaml
+    params:
+      - data.path
+      - data.target
     outs:
       - reports/validation_report.json
 
@@ -14,6 +29,15 @@ stages:
       - data/students.csv
       - src/train.py
       - reports/validation_report.json
+      - params.yaml
+    params:
+      - data.target
+      - data.test_size
+      - data.random_state
+      - model.type
+      - model.max_iter
+      - quality_gate.min_recall
+      - quality_gate.min_accuracy
     outs:
       - models/model.pkl
     metrics:
