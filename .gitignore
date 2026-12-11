@@ -5,3 +5,7 @@ mlruns/
 mlflow.db
 models/*.pkl
 .ipynb_checkpoints/
+
+# Local backups and runtime logs
+/backups/
+/logs/

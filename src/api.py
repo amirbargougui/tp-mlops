@@ -1,4 +1,5 @@
-from fastapi import FastAPI
+
+from fastapi import FastAPI, Query
 import joblib
 import pandas as pd
 import os
@@ -10,6 +11,7 @@ app = FastAPI(title="Students Classification API")
 model = joblib.load("models/model.pkl")
 
 LOG_PATH = "logs/predictions.csv"
+prediction_count = 0
 
 
 @app.get("/")
@@ -17,8 +19,22 @@ def home():
     return {"message": "Students Classification API is running"}
 
 
+@app.get("/health")
+def health():
+    return {"status": "healthy"}
+
+
+@app.get("/metrics")
+def metrics():
+    return {"prediction_count": prediction_count}
+
+
 @app.post("/predict")
-def predict(hours_studied: float, sleep_hours: float):
+def predict(
+    hours_studied: float = Query(..., ge=0),
+    sleep_hours: float = Query(..., ge=0)
+):
+    global prediction_count
 
     data = pd.DataFrame([{
         "hours_studied": hours_studied,
@@ -28,7 +44,6 @@ def predict(hours_studied: float, sleep_hours: float):
     prediction = int(model.predict(data)[0])
 
     os.makedirs("logs", exist_ok=True)
-
     file_exists = os.path.isfile(LOG_PATH)
 
     with open(LOG_PATH, "a", newline="") as file:
@@ -48,5 +63,7 @@ def predict(hours_studied: float, sleep_hours: float):
             sleep_hours,
             prediction
         ])
+
+    prediction_count += 1
 
     return {"prediction": prediction}

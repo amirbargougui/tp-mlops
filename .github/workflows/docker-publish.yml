@@ -26,11 +26,9 @@ jobs:
         run: |
           pip install -r requirements-ci.txt
 
-      - name: Generate trained model
+      - name: Run DVC pipeline
         run: |
-          mkdir -p models data
-          cp ci/students.csv data/students.csv
-          python src/train.py
+          dvc repro
 
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v3
@@ -46,5 +44,6 @@ jobs:
         uses: docker/build-push-action@v6
         with:
           context: .
+          file: docker/Dockerfile
           push: true
           tags: ghcr.io/amirbargougui/students-api:latest
