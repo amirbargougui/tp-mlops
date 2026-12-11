@@ -1,0 +1,12 @@
+{
+    "hours_studied": {
+        "ks_statistic": 1.0,
+        "p_value": 1.0825088224469026e-05,
+        "drift_detected": true
+    },
+    "sleep_hours": {
+        "ks_statistic": 0.8,
+        "p_value": 0.002056766762649115,
+        "drift_detected": true
+    }
+}
