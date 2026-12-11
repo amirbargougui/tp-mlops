@@ -7,12 +7,8 @@ import mlflow.sklearn
 import joblib
 import os
 
-# Dataset
-data = pd.DataFrame({
-    "hours_studied": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
-    "sleep_hours": [5, 6, 5, 7, 6, 8, 7, 8, 9, 8],
-    "passed": [0, 0, 0, 0, 1, 1, 1, 1, 1, 1]
-})
+# Load dataset
+data = pd.read_csv("data/students.csv")
 
 X = data[["hours_studied", "sleep_hours"]]
 y = data["passed"]
@@ -34,10 +30,10 @@ with mlflow.start_run():
     mlflow.log_metric("accuracy", accuracy)
 
     mlflow.sklearn.log_model(
-    model,
-    name="random_forest_model",
-    skops_trusted_types=["sklearn.tree._tree.Tree"]
-)
+        model,
+        name="random_forest_model",
+        skops_trusted_types=["sklearn.tree._tree.Tree"]
+    )
 
     os.makedirs("models", exist_ok=True)
     joblib.dump(model, "models/model.pkl")
