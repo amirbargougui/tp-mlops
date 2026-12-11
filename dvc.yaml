@@ -27,13 +27,14 @@ stages:
     cmd: python src/train.py
     deps:
       - data/students.csv
+      - data/production.csv
       - src/train.py
       - reports/validation_report.json
-      - params.yaml
     params:
       - data.target
       - data.test_size
       - data.random_state
+      - data.include_production
       - model.type
       - model.max_iter
       - quality_gate.min_recall

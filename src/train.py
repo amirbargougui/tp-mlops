@@ -22,6 +22,11 @@ def main():
 
     data = pd.read_csv(params["data"]["path"])
 
+    if params["data"]["include_production"]:
+        production = pd.read_csv("data/production.csv")
+        data = pd.concat([data, production], ignore_index=True)
+        print(f"Production data added: {len(production)} rows")
+
     X = data[["hours_studied", "sleep_hours"]]
     y = data[params["data"]["target"]]
 
@@ -39,7 +44,6 @@ def main():
 
     with mlflow.start_run():
         model.fit(X_train, y_train)
-
         predictions = model.predict(X_test)
 
         metrics = {
@@ -50,7 +54,10 @@ def main():
         }
 
         mlflow.log_param("model", params["model"]["type"])
-        mlflow.log_params(params["data"])
+        mlflow.log_param(
+            "include_production",
+            params["data"]["include_production"]
+        )
         mlflow.log_metrics(metrics)
 
         mlflow.sklearn.log_model(

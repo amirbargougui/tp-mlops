@@ -3,24 +3,25 @@ stages:
   train:
     cmd: python src/train.py
     deps:
+    - path: data/production.csv
+      hash: md5
+      md5: 0d380de781b59012735ca7e1fa47a4d2
+      size: 103
     - path: data/students.csv
       hash: md5
       md5: b14a54a7f270a17949dc13584b771050
       size: 6394
-    - path: params.yaml
-      hash: md5
-      md5: b8647f9dc0b3f6442ca0887976459f22
-      size: 211
     - path: reports/validation_report.json
       hash: md5
       md5: df1658e3e17a2a6a78e2f86cbee48351
       size: 158
     - path: src/train.py
       hash: md5
-      md5: 2c79a26a58823874bb23908b65e8dab2
-      size: 2097
+      md5: 3c5c71c29cf5029090333256bbabd5fa
+      size: 2403
     params:
       params.yaml:
+        data.include_production: true
         data.random_state: 42
         data.target: passed
         data.test_size: 0.2
@@ -31,7 +32,7 @@ stages:
     outs:
     - path: models/model.pkl
       hash: md5
-      md5: e48a35a99faa910912df253b4e8de1f6
+      md5: 526ac2247b683fe18e4fed8fbdb36582
       size: 1152
     - path: reports/metrics.json
       hash: md5
@@ -46,8 +47,8 @@ stages:
       size: 6394
     - path: params.yaml
       hash: md5
-      md5: b8647f9dc0b3f6442ca0887976459f22
-      size: 211
+      md5: 5f19601494c2d089c5b2c01967d4b101
+      size: 238
     - path: src/validate_data.py
       hash: md5
       md5: e8791200b4c9d83d368bf62558c0a971
@@ -66,8 +67,8 @@ stages:
     deps:
     - path: params.yaml
       hash: md5
-      md5: b8647f9dc0b3f6442ca0887976459f22
-      size: 211
+      md5: 5f19601494c2d089c5b2c01967d4b101
+      size: 238
     - path: src/generate_data.py
       hash: md5
       md5: 2a2e1bf010855392c7cc0af3549b29fd
