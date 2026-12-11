@@ -1,3 +1,4 @@
+
 stages:
   validate:
     cmd: python src/validate_data.py
@@ -15,3 +16,5 @@ stages:
       - reports/validation_report.json
     outs:
       - models/model.pkl
+    metrics:
+      - reports/metrics.json
