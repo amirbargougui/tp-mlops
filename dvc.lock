@@ -7,6 +7,10 @@ stages:
       hash: md5
       md5: eb7378b680fdd8fbf12dfddee4f80b83
       size: 94
+    - path: reports/validation_report.json
+      hash: md5
+      md5: a1ae2dd83e2122df69090dbd620d3f99
+      size: 156
     - path: src/train.py
       hash: md5
       md5: 17f7f60e5cf7eb3d1b1f75a45b8f0f68
@@ -16,3 +20,19 @@ stages:
       hash: md5
       md5: f550251a686635552c7c97195eca8980
       size: 90505
+  validate:
+    cmd: python src/validate_data.py
+    deps:
+    - path: data/students.csv
+      hash: md5
+      md5: eb7378b680fdd8fbf12dfddee4f80b83
+      size: 94
+    - path: src/validate_data.py
+      hash: md5
+      md5: b13c6abb8cea2d36ba26ca35d9f11074
+      size: 1380
+    outs:
+    - path: reports/validation_report.json
+      hash: md5
+      md5: a1ae2dd83e2122df69090dbd620d3f99
+      size: 156
