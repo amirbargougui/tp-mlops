@@ -18,11 +18,12 @@ prediction_count = 0
 def home():
     return {"message": "Students Classification API is running"}
 
-
 @app.get("/health")
 def health():
-    return {"status": "healthy"}
-
+    return {
+        "status": "healthy",
+        "service": "Students Classification API"
+    }
 
 @app.get("/metrics")
 def metrics():
