@@ -1,9 +1,10 @@
-
 name: Docker Build and Publish
 
 on:
   push:
     branches: [master]
+    tags:
+      - 'v*'
 
 permissions:
   contents: read
@@ -46,4 +47,6 @@ jobs:
           context: .
           file: docker/Dockerfile
           push: true
-          tags: ghcr.io/amirbargougui/students-api:latest
+          tags: |
+            ghcr.io/amirbargougui/students-api:latest
+            ghcr.io/amirbargougui/students-api:${{ github.ref_name }}
