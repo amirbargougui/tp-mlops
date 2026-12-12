@@ -17,8 +17,8 @@ stages:
       size: 158
     - path: src/train.py
       hash: md5
-      md5: 3c5c71c29cf5029090333256bbabd5fa
-      size: 2403
+      md5: ddbebd299d1e74dbd45560741a7448ac
+      size: 3207
     params:
       params.yaml:
         data.include_production: true
@@ -83,3 +83,27 @@ stages:
       hash: md5
       md5: b14a54a7f270a17949dc13584b771050
       size: 6394
+  monitor:
+    cmd: python src/monitor.py
+    deps:
+    - path: data/production.csv
+      hash: md5
+      md5: 0d380de781b59012735ca7e1fa47a4d2
+      size: 103
+    - path: data/students.csv
+      hash: md5
+      md5: b14a54a7f270a17949dc13584b771050
+      size: 6394
+    - path: reports/validation_report.json
+      hash: md5
+      md5: df1658e3e17a2a6a78e2f86cbee48351
+      size: 158
+    - path: src/monitor.py
+      hash: md5
+      md5: 4b0ef18817ac8dee3256b34531e5ed06
+      size: 1122
+    outs:
+    - path: reports/drift_report.json
+      hash: md5
+      md5: 596f345f6f8cb0578075ee524e9eb7ee
+      size: 281

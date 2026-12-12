@@ -23,6 +23,15 @@ stages:
     outs:
       - reports/validation_report.json
 
+  monitor:
+    cmd: python src/monitor.py
+    deps:
+      - data/students.csv
+      - data/production.csv
+      - reports/validation_report.json
+      - src/monitor.py
+    outs:
+      - reports/drift_report.json
   train:
     cmd: python src/train.py
     deps:
